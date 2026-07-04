@@ -1,0 +1,11 @@
+# ============================================================
+# MLP on MNIST — Visualization Task List
+# Each line is passed directly to:  python -u visualize.py $ARGS
+# Plots are saved under plots/
+# ============================================================
+
+# --- All plots (no t-SNE) -----------------------------------
+--results_dir results --plots_dir plots
+
+# --- All plots + t-SNE --------------------------------------
+--results_dir results --plots_dir plots --tsne

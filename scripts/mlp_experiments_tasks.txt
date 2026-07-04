@@ -1,0 +1,41 @@
+# ============================================================
+# MLP on MNIST — Ablation Study Task List
+# Each line is passed directly to:  python -u main.py $ARGS
+# Results (model + JSON) are saved under results/
+# ============================================================
+
+# --- Baseline -----------------------------------------------
+--mode both --dataset mnist --model mlp --epochs 30 --lr 1e-3 --weight_decay 1e-4 --batch_size 64 --hidden_sizes 512 256 128 --dropout 0.3 --activation relu --regularizer l2 --l1_lambda 0.0 --patience 7 --seed 42 --save_path results/baseline.pth
+
+# --- Architecture: number of hidden layers ------------------
+--mode both --dataset mnist --model mlp --epochs 30 --lr 1e-3 --weight_decay 1e-4 --batch_size 64 --hidden_sizes 512               --dropout 0.3 --activation relu --regularizer l2 --l1_lambda 0.0 --patience 7 --seed 42 --save_path results/arch_1layer.pth
+--mode both --dataset mnist --model mlp --epochs 30 --lr 1e-3 --weight_decay 1e-4 --batch_size 64 --hidden_sizes 512 256           --dropout 0.3 --activation relu --regularizer l2 --l1_lambda 0.0 --patience 7 --seed 42 --save_path results/arch_2layer.pth
+--mode both --dataset mnist --model mlp --epochs 30 --lr 1e-3 --weight_decay 1e-4 --batch_size 64 --hidden_sizes 512 256 128       --dropout 0.3 --activation relu --regularizer l2 --l1_lambda 0.0 --patience 7 --seed 42 --save_path results/arch_3layer.pth
+--mode both --dataset mnist --model mlp --epochs 30 --lr 1e-3 --weight_decay 1e-4 --batch_size 64 --hidden_sizes 512 256 128 64   --dropout 0.3 --activation relu --regularizer l2 --l1_lambda 0.0 --patience 7 --seed 42 --save_path results/arch_4layer.pth
+
+# --- Architecture: hidden layer width -----------------------
+--mode both --dataset mnist --model mlp --epochs 30 --lr 1e-3 --weight_decay 1e-4 --batch_size 64 --hidden_sizes 64 32            --dropout 0.3 --activation relu --regularizer l2 --l1_lambda 0.0 --patience 7 --seed 42 --save_path results/width_narrow.pth
+--mode both --dataset mnist --model mlp --epochs 30 --lr 1e-3 --weight_decay 1e-4 --batch_size 64 --hidden_sizes 256 128          --dropout 0.3 --activation relu --regularizer l2 --l1_lambda 0.0 --patience 7 --seed 42 --save_path results/width_medium.pth
+--mode both --dataset mnist --model mlp --epochs 30 --lr 1e-3 --weight_decay 1e-4 --batch_size 64 --hidden_sizes 1024 512 256     --dropout 0.3 --activation relu --regularizer l2 --l1_lambda 0.0 --patience 7 --seed 42 --save_path results/width_wide.pth
+
+# --- Activation function ------------------------------------
+--mode both --dataset mnist --model mlp --epochs 30 --lr 1e-3 --weight_decay 1e-4 --batch_size 64 --hidden_sizes 512 256 128 --dropout 0.3 --activation relu  --regularizer l2 --l1_lambda 0.0 --patience 7 --seed 42 --save_path results/act_relu.pth
+--mode both --dataset mnist --model mlp --epochs 30 --lr 1e-3 --weight_decay 1e-4 --batch_size 64 --hidden_sizes 512 256 128 --dropout 0.3 --activation gelu  --regularizer l2 --l1_lambda 0.0 --patience 7 --seed 42 --save_path results/act_gelu.pth
+
+# --- Dropout rate -------------------------------------------
+--mode both --dataset mnist --model mlp --epochs 30 --lr 1e-3 --weight_decay 1e-4 --batch_size 64 --hidden_sizes 512 256 128 --dropout 0.0 --activation relu --regularizer l2 --l1_lambda 0.0 --patience 7 --seed 42 --save_path results/dropout_00.pth
+--mode both --dataset mnist --model mlp --epochs 30 --lr 1e-3 --weight_decay 1e-4 --batch_size 64 --hidden_sizes 512 256 128 --dropout 0.1 --activation relu --regularizer l2 --l1_lambda 0.0 --patience 7 --seed 42 --save_path results/dropout_01.pth
+--mode both --dataset mnist --model mlp --epochs 30 --lr 1e-3 --weight_decay 1e-4 --batch_size 64 --hidden_sizes 512 256 128 --dropout 0.3 --activation relu --regularizer l2 --l1_lambda 0.0 --patience 7 --seed 42 --save_path results/dropout_03.pth
+--mode both --dataset mnist --model mlp --epochs 30 --lr 1e-3 --weight_decay 1e-4 --batch_size 64 --hidden_sizes 512 256 128 --dropout 0.5 --activation relu --regularizer l2 --l1_lambda 0.0 --patience 7 --seed 42 --save_path results/dropout_05.pth
+
+# --- Batch Normalization ------------------------------------
+--mode both --dataset mnist --model mlp --epochs 30 --lr 1e-3 --weight_decay 1e-4 --batch_size 64 --hidden_sizes 512 256 128 --dropout 0.3 --activation relu --regularizer l2 --l1_lambda 0.0 --patience 7 --seed 42 --save_path results/bn_on.pth
+--mode both --dataset mnist --model mlp --epochs 30 --lr 1e-3 --weight_decay 1e-4 --batch_size 64 --hidden_sizes 512 256 128 --dropout 0.3 --activation relu --regularizer l2 --l1_lambda 0.0 --patience 7 --seed 42 --save_path results/bn_off.pth --no_bn
+
+# --- Regularizer type and coefficient -----------------------
+--mode both --dataset mnist --model mlp --epochs 30 --lr 1e-3 --weight_decay 1e-5  --batch_size 64 --hidden_sizes 512 256 128 --dropout 0.3 --activation relu --regularizer l2 --l1_lambda 0.0  --patience 7 --seed 42 --save_path results/reg_l2_1e5.pth
+--mode both --dataset mnist --model mlp --epochs 30 --lr 1e-3 --weight_decay 1e-4  --batch_size 64 --hidden_sizes 512 256 128 --dropout 0.3 --activation relu --regularizer l2 --l1_lambda 0.0  --patience 7 --seed 42 --save_path results/reg_l2_1e4.pth
+--mode both --dataset mnist --model mlp --epochs 30 --lr 1e-3 --weight_decay 1e-3  --batch_size 64 --hidden_sizes 512 256 128 --dropout 0.3 --activation relu --regularizer l2 --l1_lambda 0.0  --patience 7 --seed 42 --save_path results/reg_l2_1e3.pth
+--mode both --dataset mnist --model mlp --epochs 30 --lr 1e-3 --weight_decay 0.0   --batch_size 64 --hidden_sizes 512 256 128 --dropout 0.3 --activation relu --regularizer l1 --l1_lambda 1e-5 --patience 7 --seed 42 --save_path results/reg_l1_1e5.pth
+--mode both --dataset mnist --model mlp --epochs 30 --lr 1e-3 --weight_decay 0.0   --batch_size 64 --hidden_sizes 512 256 128 --dropout 0.3 --activation relu --regularizer l1 --l1_lambda 1e-4 --patience 7 --seed 42 --save_path results/reg_l1_1e4.pth
+--mode both --dataset mnist --model mlp --epochs 30 --lr 1e-3 --weight_decay 0.0   --batch_size 64 --hidden_sizes 512 256 128 --dropout 0.3 --activation relu --regularizer l1 --l1_lambda 1e-3 --patience 7 --seed 42 --save_path results/reg_l1_1e3.pth

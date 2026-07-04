@@ -1,0 +1,10 @@
+# Core deep-learning stack
+torch>=2.0
+torchvision>=0.15
+
+# Numerics and plotting
+numpy>=1.23
+matplotlib>=3.6
+
+# t-SNE feature projection
+scikit-learn>=1.2
