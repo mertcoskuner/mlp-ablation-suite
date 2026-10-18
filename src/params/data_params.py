@@ -21,14 +21,7 @@ class MNISTParams:
 
 
 def get_mnist_params(args: Any) -> MNISTParams:
-    """Return MNISTParams with standard normalisation constants.
-
-    Args:
-        args: Parsed argument namespace (unused; kept for uniform signature).
-
-    Returns:
-        MNISTParams with default mean and std values.
-    """
+    """Return MNISTParams with standard normalisation constants."""
     return MNISTParams()
 
 
@@ -38,15 +31,7 @@ DatasetParams = Union[MNISTParams]
 def get_data_params(args: Any) -> DatasetParams:
     """Build and return the dataset parameter object for the chosen dataset.
 
-    Args:
-        args: Parsed argument namespace containing at least 'dataset',
-            'device', and 'batch_size' fields.
-
-    Returns:
-        A dataset-specific params dataclass instance.
-
-    Raises:
-        ValueError: If the dataset name is not recognised.
+    Raises ValueError if the dataset name is not recognised.
     """
     dataset_builders = {
         "MNIST": get_mnist_params,

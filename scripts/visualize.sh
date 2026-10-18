@@ -24,5 +24,5 @@ mkdir -p scripts/logs/viz plots
 # Filter out comment (#) and empty lines, then pick the task line by array index.
 ARGS=$(grep -v "^#" scripts/visualize_tasks.txt | grep -v "^[[:space:]]*$" | sed -n "${SLURM_ARRAY_TASK_ID}p")
 
-echo "Running task ${SLURM_ARRAY_TASK_ID}: python -u visualize.py $ARGS"
-python -u visualize.py $ARGS
+echo "Running task ${SLURM_ARRAY_TASK_ID}: python -u main.py --mode visualize $ARGS"
+python -u main.py --mode visualize $ARGS

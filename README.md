@@ -118,7 +118,7 @@ Key arguments:
 
 | Argument | Default | Description |
 |---|---|---|
-| `--mode` | `both` | `train`, `test`, or `both` |
+| `--mode` | `both` | `train`, `test`, `both`, or `visualize` |
 | `--epochs` | `10` | Max training epochs |
 | `--lr` | `1e-3` | Learning rate |
 | `--hidden_sizes` | `512 256 128` | Hidden layer widths |
@@ -163,9 +163,9 @@ Runs all 22 experiments as an array job capped at 8 concurrent tasks. The script
 Regenerate every plot from the saved `results/*.json` histories:
 
 ```bash
-python visualize.py                              # all plots except t-SNE
-python visualize.py --tsne                       # also generate t-SNE (slow)
-python visualize.py --results_dir results --plots_dir plots
+python main.py --mode visualize                   # all plots except t-SNE
+python main.py --mode visualize --tsne            # also generate t-SNE (slow)
+python main.py --mode visualize --results_dir results --plots_dir plots
 ```
 
 Or as a SLURM job: `sbatch scripts/visualize.sh` (one task without t-SNE, one with).
@@ -189,25 +189,29 @@ t-SNE features are extracted from the penultimate layer via a `register_forward_
 
 ```
 .
-├── main.py                        # Entry point: argparse → configs → train/test → JSON
-├── train.py                       # Training loop, early stopping, L1/L2 handling, StepLR
-├── test.py                        # Evaluation loop with per-class accuracy
-├── helper.py                      # set_seed, build_model, transforms, data loaders
-├── parameters.py                  # argparse argument definitions
-├── visualize.py                   # Plot generation from results/*.json
+├── main.py                          # Entry point: --mode train | test | both | visualize
+├── args.py                          # args_parser(): every command-line option
+├── train.py                         # Training loop, early stopping, L1/L2 handling, StepLR
+├── test.py                          # Evaluation loop with per-class accuracy
+├── visualize.py                     # Plots from results/*.json (+ optional t-SNE)
 ├── models/
-│   └── mlp.py                     # MLP model (ModuleList + Flatten + BN + Dropout)
-├── params/
-│   ├── data_params.py             # MNISTParams, DeviceConfig
-│   ├── model_params.py            # MLPParams
-│   └── model_training_params.py   # ModelTrainingConfig
+│   └── mlp.py                       # MLP (ModuleList + Flatten + BN + Dropout)
+├── src/
+│   ├── params/
+│   │   ├── data_params.py           # MNISTParams, DeviceConfig
+│   │   ├── model_params.py          # MLPParams
+│   │   └── model_training_params.py # ModelTrainingConfig
+│   └── utils/
+│       ├── data_helper.py           # transforms and data loaders
+│       ├── model_helper.py          # build_model
+│       └── seed_helper.py           # set_seed
 ├── scripts/
-│   ├── mlp_experiments_tasks.txt  # 22 ablation argument lines
-│   ├── mlp_experiments.sh         # SLURM array job (training)
-│   ├── visualize_tasks.txt        # 2 visualization argument lines
-│   └── visualize.sh               # SLURM array job (visualization)
-├── results/                       # Per-run JSON histories (checkpoints .pth are gitignored)
-└── plots/                         # Generated figures
+│   ├── mlp_experiments_tasks.txt    # 22 ablation argument lines
+│   ├── mlp_experiments.sh           # SLURM array job (training)
+│   ├── visualize_tasks.txt          # 2 visualization argument lines
+│   └── visualize.sh                 # SLURM array job (visualization)
+├── results/                         # Per-run JSON histories (checkpoints are gitignored)
+└── plots/                           # Generated figures
 ```
 
 Results (`results/*.pth`, `results/*.json`) and plots (`plots/*.png`) are produced by the runs above; the JSON histories are committed so the plots can be regenerated without retraining.
@@ -220,7 +224,7 @@ Results (`results/*.pth`, `results/*.json`) and plots (`plots/*.png`) are produc
 - **L1 vs. L2.** L2 is applied through Adam's `weight_decay`; L1 is added manually to the loss (`l1_lambda * sum(|w|)`), so the two regularizers are switchable per run without changing the optimizer setup.
 - **Early stopping** tracks the best validation loss, restores the best checkpoint on stop, and uses a patience counter.
 - **Reproducibility.** `set_seed` seeds `random`, NumPy, and PyTorch (CPU + CUDA) and sets `cudnn.deterministic = True`, `benchmark = False`. Every hyperparameter for every run is pinned in the task file.
-- **Decoupled plotting.** Training writes JSON histories; `visualize.py` reads only those, so figures can be regenerated at any time without a GPU.
+- **Decoupled plotting.** Training writes JSON histories; `--mode visualize` reads only those, so figures can be regenerated at any time without a GPU.
 - **Feature extraction.** t-SNE uses a forward hook on the penultimate layer rather than modifying the model's `forward`.
 
 ---

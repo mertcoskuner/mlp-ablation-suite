@@ -30,16 +30,7 @@ class ModelTrainingConfig:
 
 
 def get_model_training_params(args: Any) -> ModelTrainingConfig:
-    """Construct a ModelTrainingConfig from parsed command-line arguments.
-
-    Args:
-        args: Parsed argument namespace containing device, batch_size, lr,
-            epochs, weight_decay, dataset, data_dir, num_workers,
-            log_interval, and save_path fields.
-
-    Returns:
-        ModelTrainingConfig populated with values from args.
-    """
+    """Construct a ModelTrainingConfig from parsed command-line arguments."""
     device_config = DeviceConfig(
         device=args.device,
         batch_size=args.batch_size,

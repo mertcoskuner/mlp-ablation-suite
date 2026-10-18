@@ -17,15 +17,7 @@ class MLPParams:
 
 
 def get_mlp_params(args: Any) -> MLPParams:
-    """Construct MLPParams from parsed command-line arguments.
-
-    Args:
-        args: Parsed argument namespace containing input_size, hidden_sizes,
-            num_classes, dropout, and activation fields.
-
-    Returns:
-        MLPParams populated with values from args.
-    """
+    """Construct MLPParams from parsed command-line arguments."""
     return MLPParams(
         input_size=args.input_size,
         hidden_sizes=args.hidden_sizes,
@@ -42,14 +34,7 @@ ModelParams = Union[MLPParams]
 def get_model_params(args: Any) -> ModelParams:
     """Build and return the model parameter object for the chosen model.
 
-    Args:
-        args: Parsed argument namespace containing at least a 'model' field.
-
-    Returns:
-        A model-specific params dataclass instance.
-
-    Raises:
-        ValueError: If the model name is not recognised.
+    Raises ValueError if the model name is not recognised.
     """
     model_builders = {
         "MLP": get_mlp_params,

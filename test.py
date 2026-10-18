@@ -6,7 +6,7 @@ import torch
 from torch.utils.data import DataLoader
 from torchvision import datasets
 
-from helper import get_transforms
+from src.utils.data_helper import get_transforms
 
 
 @torch.no_grad()
@@ -16,18 +16,7 @@ def run_test(
     data_params: Any,
     model_params: Any,
 ) -> float:
-    """Evaluate the model on the test set and print per-class accuracy.
-
-    Args:
-        model: The model to evaluate.
-        model_training_params: ModelTrainingConfig with dataset, data_dir,
-            save_path, num_workers, and device_config.batch_size attributes.
-        data_params: Dataset params (e.g. MNISTParams) with mean and std fields.
-        model_params: Model params (e.g. MLPParams) with a num_classes field.
-
-    Returns:
-        Overall test accuracy as a float in [0, 1].
-    """
+    """Evaluate the model on the test set and print per-class accuracy."""
     device = model_training_params.device
     model = model.to(device)
     tf = get_transforms(model_training_params, data_params, train=False)

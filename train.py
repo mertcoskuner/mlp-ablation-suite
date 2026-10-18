@@ -7,7 +7,7 @@ import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader
 
-from helper import get_loaders
+from src.utils.data_helper import get_loaders
 
 
 def validate(
@@ -16,17 +16,7 @@ def validate(
     criterion: nn.Module,
     device: str,
 ) -> Tuple[float, float]:
-    """Evaluate model on a DataLoader and return average loss and accuracy.
-
-    Args:
-        model: The model to evaluate.
-        loader: DataLoader for the validation set.
-        criterion: Loss function.
-        device: torch device to run evaluation on.
-
-    Returns:
-        Tuple of (avg_loss, accuracy).
-    """
+    """Return ``(avg_loss, accuracy)`` of the model on a loader."""
     model.eval()
     total_loss, correct, n = 0.0, 0, 0
     with torch.no_grad():
@@ -49,20 +39,7 @@ def train_one_epoch(
     log_interval: int,
     l1_lambda: float = 0.0,
 ) -> Tuple[float, float]:
-    """Run one full pass over the training DataLoader.
-
-    Args:
-        model: The model to train.
-        loader: DataLoader for the training set.
-        optimizer: Optimizer instance.
-        criterion: Loss function.
-        device: torch device to run training on.
-        log_interval: Print progress every this many batches.
-        l1_lambda: Coefficient for L1 weight regularization (0 disables it).
-
-    Returns:
-        Tuple of (avg_loss, accuracy) over the epoch.
-    """
+    """Train for one epoch; return ``(avg_loss, accuracy)`` over it."""
     model.train()
     total_loss, correct, n = 0.0, 0, 0
     for batch_idx, (imgs, labels) in enumerate(loader):
@@ -95,26 +72,17 @@ def run_training(
 ) -> Dict[str, List[float]]:
     """Train the model, saving the best checkpoint by validation loss.
 
-    Uses early stopping: training halts if validation loss does not improve
-    for ``model_training_params.patience`` consecutive epochs.
+    Uses early stopping: training halts if validation loss does not improve for
+    ``model_training_params.patience`` consecutive epochs. L2 goes through Adam's weight
+    decay; L1 is added to the loss.
 
-    Args:
-        model: The model to train.
-        model_training_params: ModelTrainingConfig containing lr, weight_decay,
-            epochs, patience, log_interval, save_path, regularizer,
-            l1_lambda, and device fields.
-        data_params: Dataset params (e.g. MNISTParams) with mean and std fields
-            used for normalisation.
-
-    Returns:
-        Dictionary with keys ``train_losses``, ``val_losses``,
-        ``train_accs``, and ``val_accs`` — one value per epoch.
+    Returns a dict of per-epoch ``train_losses``, ``val_losses``, ``train_accs``
+    and ``val_accs``.
     """
     model = model.to(model_training_params.device)
     train_loader, val_loader = get_loaders(model_training_params, data_params)
     criterion = nn.CrossEntropyLoss()
 
-    # L1 regularization is applied manually; L2 via Adam weight_decay.
     wd = (
         model_training_params.weight_decay
         if model_training_params.regularizer == "l2"
