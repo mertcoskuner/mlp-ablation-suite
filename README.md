@@ -193,7 +193,7 @@ t-SNE features are extracted from the penultimate layer via a `register_forward_
 ├── args.py                          # args_parser(): every command-line option
 ├── train.py                         # Training loop, early stopping, L1/L2 handling, StepLR
 ├── test.py                          # Evaluation loop with per-class accuracy
-├── visualize.py                     # Plots from results/*.json (+ optional t-SNE)
+├── visualize.py                     # Plot runner: results/*.json (+ optional t-SNE)
 ├── models/
 │   └── mlp.py                       # MLP (ModuleList + Flatten + BN + Dropout)
 ├── src/
@@ -204,6 +204,7 @@ t-SNE features are extracted from the penultimate layer via a `register_forward_
 │   └── utils/
 │       ├── data_helper.py           # transforms and data loaders
 │       ├── model_helper.py          # build_model
+│       ├── plot_helper.py           # loss/accuracy curves, bar charts, t-SNE
 │       └── seed_helper.py           # set_seed
 ├── scripts/
 │   ├── mlp_experiments_tasks.txt    # 22 ablation argument lines

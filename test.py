@@ -50,7 +50,7 @@ def run_test(
             class_correct[t] += (p == t).item()
             class_total[t] += 1
 
-    print(f"\n=== Test Results ===")
+    print("\n=== Test Results ===")
     print(f"Overall accuracy: {correct/n:.4f}  ({correct}/{n})\n")
     for i in range(model_params.num_classes):
         acc = class_correct[i] / class_total[i]
